@@ -1,0 +1,40 @@
+=== REAL AWS RUN: nextwork-save-user-info-with-a-lex-chatbot  2026-12-02 21:42 CST  region us-east-1 ===
+[21:42:57] created IAM role NW-LexRole-d4f00d (Lex runtime role)
+[21:43:11] created Lambda BankingBotEnglish-d4f00d (python3.12) from lambda/lambda_function.py
+[21:43:22] created Lex V2 bot BankerBot-d4f00d (H0RV3JMPOL)
+  slot type accountType: 3 values
+  intent WelcomeIntent: 7 utterances, slots=[]
+  intent FallbackIntent: custom closing response
+  intent CheckBalance: 7 utterances, slots=['dateOfBirth', 'accountType'], Lambda fulfillment, contexts in=None out=['contextCheckBalance']
+  intent FollowupCheckBalance: 3 utterances, slots=['accountType', 'dateOfBirth'], Lambda fulfillment, contexts in=['contextCheckBalance'] out=[]
+[21:43:28] building locale en_US ...
+[21:44:08] locale built
+[21:44:09] TestBotAlias now calls the Lambda for fulfillment
+
+=== Conversation with the REAL bot (lexv2-runtime recognize-text, TestBotAlias) ===
+--- new session
+you> Hello
+bot> Hello! BankerBot here. Ask me about your account balance or a transfer.   [intent=WelcomeIntent state=Fulfilled]
+--- new session
+you> Check my account balance
+bot> For verification purposes, what is your date of birth?   [intent=CheckBalance state=InProgress]
+you> 1990-04-21
+bot> Which account: checking, savings or credit?   [intent=CheckBalance state=InProgress]
+you> checking
+bot> Thank you. The balance on your Checking account is $3,507.33 dollars.   [intent=CheckBalance state=Fulfilled]
+you> How about my savings account?
+bot> Thank you. The balance on your Savings account is $2,747.42 dollars.   [intent=FollowupCheckBalance state=Fulfilled]
+you> What about credit?
+bot> Thank you. The balance on your Credit account is $2,452.94 dollars.   [intent=FollowupCheckBalance state=Fulfilled]
+--- new session
+you> what is the weather on Mars
+bot> Sorry, I am having trouble understanding. Can you describe what you'd like to do in a few words? I can help you find your account balance, transfer funds and make a payment.   [intent=FallbackIntent state=Fulfilled]
+
+=== TEARDOWN 21:44:17 ===
+deleted Lex bot H0RV3JMPOL
+deleted Lambda BankingBotEnglish-d4f00d
+deleted IAM role NW-LexFnRole-d4f00d
+deleted IAM role NW-LexRole-d4f00d
+bots left in account: none
+lambdas left: none
+=== teardown verified 21:44:21 ===
